@@ -402,7 +402,7 @@ test(
 );
 
 test(
-  "orders saved, eligible, uncertain, and remaining jobs before recency tie-breaks",
+  "orders geographic eligibility before recency when professional evidence ties, without saved overriding fit",
   { skip: !process.env.DATABASE_URL },
   async () => withRadarFixture([
     { key: "saved", values: { eligibility: "ineligible", firstSeenAt: new Date("2026-10-01T12:00:00Z") }, actionState: "saved" },
@@ -414,13 +414,63 @@ test(
   ], async ({ companyId, ids, now }) => {
     const result = await listRadarJobs({ page: 1, includeAll: true, companyId }, { now });
     assert.deepEqual(result.items.map((job) => job.id), [
-      ids.saved,
       ids["eligible-new"],
       ids["eligible-old"],
       ids["uncertain-new"],
       ids["uncertain-old"],
       ids.remaining,
+      ids.saved,
     ]);
+  }),
+);
+
+test(
+  "daily queue excludes non-development, closed, saved, dismissed and applied; counts match pages",
+  { skip: !process.env.DATABASE_URL },
+  async () => withRadarFixture([
+    { key: "engineer", values: { title: "Junior Software Engineer", roleFamily: "software_engineering", eligibility: "eligible", description: "Build and maintain TypeScript web applications and APIs with React and PostgreSQL. Develop product features and integrations together with the software engineering team." } },
+    { key: "sales", values: { title: "Sales Development Representative", eligibility: "eligible", description: "Prospect customers and sell software API solutions." } },
+    { key: "closed", values: { title: "Software Engineer", roleFamily: "software_engineering", status: "closed", description: "Build and maintain web applications and APIs with React for our customers and develop product features in our engineering team." } },
+    { key: "saved", actionState: "saved", values: { title: "Software Engineer", roleFamily: "software_engineering", description: "Build and maintain web applications and APIs with React for our customers and develop product features in our engineering team." } },
+    { key: "dismissed", actionState: "dismissed", values: { title: "Software Engineer", roleFamily: "software_engineering", description: "Build and maintain web applications and APIs with React for our customers and develop product features in our engineering team." } },
+    { key: "applied", actionState: "applied", values: { title: "Software Engineer", roleFamily: "software_engineering", description: "Build and maintain web applications and APIs with React for our customers and develop product features in our engineering team." } },
+  ], async ({ ids }) => {
+    await db.insert(applications).values({ jobId: ids.applied, status: "applied" });
+    await db.update(jobActions).set({ state: "new" }).where(eq(jobActions.jobId, ids.applied));
+    const queue = await listRadarJobs({ page: 1, includeAll: false }, { pageSize: 400 });
+    assert.ok(queue.items.some((job) => job.id === ids.engineer));
+    for (const key of ["sales", "closed", "saved", "dismissed", "applied"]) {
+      assert.ok(!queue.items.some((job) => job.id === ids[key]), key);
+    }
+    assert.equal(queue.total, queue.items.length);
+    const inventory = await listRadarJobs({ page: 1, includeAll: true, query: "Sales Development Representative" }, { pageSize: 200 });
+    assert.ok(inventory.items.some((job) => job.id === ids.sales));
+  }),
+);
+
+test(
+  "empty filters and out-of-range pages retain exact counts and clamp safely",
+  { skip: !process.env.DATABASE_URL },
+  async () => withRadarFixture([
+    { key: "first", values: { postedAt: new Date("2026-10-25T12:00:00Z") } },
+    { key: "second" }, { key: "third" },
+  ], async ({ companyId, ids }) => {
+    const filters = { page: 1, includeAll: true, companyId };
+    const first = await listRadarJobs(filters, { pageSize: 2 });
+    const last = await listRadarJobs({ ...filters, page: 999 }, { pageSize: 2 });
+    assert.equal(first.total, 3);
+    assert.ok(first.items.every((job) => job.firstSeenAt instanceof Date));
+    assert.ok([...first.items, ...last.items].some((job) => job.id === ids.first && job.postedAt instanceof Date));
+    assert.equal(last.total, 3);
+    assert.equal(last.pageCount, 2);
+    assert.equal(last.page, 2);
+    assert.equal(new Set([...first.items, ...last.items].map((item) => item.id)).size, 3);
+    assert.deepEqual(new Set([...first.items, ...last.items].map((item) => item.id)), new Set(Object.values(ids)));
+    const empty = await listRadarJobs({ ...filters, query: "zz-missing-position-12455", page: 999 });
+    assert.equal(empty.total, 0);
+    assert.equal(empty.page, 1);
+    assert.equal(empty.pageCount, 1);
+    assert.deepEqual(empty.items, []);
   }),
 );
 

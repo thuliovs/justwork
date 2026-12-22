@@ -27,7 +27,8 @@ export default async function JobDetailPage({ params, searchParams }: { params: 
       </section>
       <div className="detail-grid">
         <div className="detail-main">
-          <section className="panel"><h2>Avaliação</h2><p className="reason large">{job.eligibilityReason ?? "Sem justificativa disponível."}</p></section>
+          <section className="panel"><h2>Compatibilidade profissional · {job.relevance.priority === "high" ? "alta" : job.relevance.priority === "review" ? "revisão" : "baixa"}</h2><p>Regras determinísticas, não probabilidade de contratação.{job.relevance.uncertain ? " Evidência incompleta ou nível a confirmar." : ""}</p><p className="reason large">{job.relevance.positive.join(" · ") || "Sem sinais positivos confirmados."}</p><p className="reason">{job.relevance.negative.join(" · ") || "Sem lacunas explícitas detetadas."}</p></section>
+          <section className="panel"><h2>Elegibilidade geográfica · {labels.eligibility[job.eligibility]}</h2><p className="reason large">{job.eligibilityReason ?? "Sem justificativa disponível."}</p></section>
           <section className="panel"><h2>Descrição completa</h2>{description ? <div className="job-description">{description}</div> : <p className="muted">Esta fonte não forneceu uma descrição.</p>}</section>
           <section className="panel"><h2>Fontes associadas <span className="count-pill">{job.sources.length}</span></h2><div className="source-list">{job.sources.map((source) => <article key={`${source.id}-${source.url}`}><div><strong>{source.name}</strong><span>{source.type} · {source.isPresent ? "presente" : "já não aparece na fonte"}</span></div><a href={source.url} target="_blank" rel="noreferrer">Abrir origem ↗</a><small>Vista de {formatDate(source.firstSeenAt)} a {formatDate(source.lastSeenAt)}</small></article>)}</div></section>
         </div>

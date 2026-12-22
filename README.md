@@ -183,6 +183,18 @@ scripts/               Windows scheduling helpers
 test/                  Unit, fixture, and integration tests
 ```
 
+## Radar diário e relevância profissional (Etapa 12A)
+
+A prioridade profissional é distinta da elegibilidade **geográfica**: uma vaga de Sales Development Representative geograficamente elegível aparecia no topo do Radar antigo, porque este ordenava primeiro pelo estado pessoal e pela geografia, sem considerar a função. A fila diária agora privilegia engenharia de software; a elegibilidade para Portugal continua a ser calculada e explicada separadamente, sem inferir autorização de trabalho.
+
+O perfil V1 está em [`src/lib/radar/profile.ts`](src/lib/radar/profile.ts): dois anos de experiência, famílias prioritárias, tecnologias principais/complementares, pesos e limiares. Para ajustar o perfil, edite esse arquivo e os padrões determinísticos em [`src/lib/radar/relevance.ts`](src/lib/radar/relevance.ts), mantendo a avaliação TypeScript e SQL equivalente; execute `npm test`, `npm run lint`, `npm run typecheck` e `npm run build`. A pontuação **ordena**, não estima probabilidade de contratação. Título de engenharia e responsabilidade explícita de desenvolvimento são os sinais principais; stack só reforça evidência técnica, enquanto função não-dev, senioridade avançada, exigência de anos e descrição insuficiente reduzem a prioridade. A família `other` não é excluída automaticamente.
+
+Por padrão, a fila mostra vagas ativas, novas/não avaliadas, sem candidatura, não classificadas geograficamente como inelegíveis e com prioridade profissional alta ou de revisão. Vagas guardadas, dispensadas, fechadas ou já candidatadas continuam acessíveis por filtros ou pelo inventário completo (`all=1`). A consulta em [`src/lib/radar/daily-query.ts`](src/lib/radar/daily-query.ts) calcula o score e ordena **no PostgreSQL antes de `LIMIT/OFFSET`**, usando o mesmo conjunto visível para contagem e paginação e desempate por ID; a fonte é buscada apenas para a página. O detalhe da vaga apresenta justificativas profissionais e geográficas em separado.
+
+Auditoria real com 2.938 vagas canônicas e 26 fontes (25 ativas): a amostra de desenvolvimento, escolhida para cobrir casos difíceis e usada no desenho das regras, passou de Precision@10 de 10% para 100% e Precision@20 de 25% para 100% **dentro dessa amostra**; isso **não demonstra generalização**. Uma inspeção manual do Top 20 real encontrou 20/20 funções de engenharia. Na **amostra independente de 60 IDs**, 19 entraram na fila: 13/19 (68,4%) eram positivos, contando ambíguos como não positivos; os oito casos relevantes com senioridade adequada foram recuperados. Developer Relations, comunidade e segurança operacional ainda geram falsos positivos em revisão, e vagas Senior/Principal podem ser penalizadas; não se deve ajustar regras apenas para inflar estas métricas. A fila levou ~0,64–1,57 s em medições SQL locais (mediana ~0,83 s após aquecimento), contra ~2,55 s combinados de contagem e página antes; execução fria e inventário completo ainda podem ser mais lentos. A comparação SQL/TypeScript encontrou **zero divergências nos 2.938 jobs** auditados.
+
+Para reproduzir as avaliações com o banco local configurado: `npx tsx scripts/evaluate-radar.ts`, `npx tsx scripts/evaluate-radar-validation.ts` e `npx tsx scripts/profile-radar.ts`. Os rótulos humanos congelados estão em `test/fixtures/radar-audit.tsv` e `test/fixtures/radar-validation.tsv`. Métodos, resultados, limitações e condições de medição estão em [`docs/radar-12a.md`](docs/radar-12a.md) e [`docs/radar-12a1.md`](docs/radar-12a1.md). O banco e suas descrições brutas não são necessários para ler esses registros.
+
 ## Current scope and roadmap
 
 The current V1 covers structured ATS sources, explicitly allowlisted HTML careers pages, and the complete review-to-application workflow. Likely next steps, driven by actual usage, are:
@@ -193,7 +205,7 @@ The current V1 covers structured ATS sources, explicitly allowlisted HTML career
 - measure which sources contribute unique, eligible opportunities;
 - add deployment only when local daily operation becomes a real constraint.
 
-Fit scoring, semantic search, and heavier infrastructure remain intentionally out of scope until the collected data demonstrates a concrete need.
+Semantic search and heavier infrastructure remain intentionally out of scope until the collected data demonstrates a concrete need.
 
 ## HTML careers sources
 

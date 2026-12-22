@@ -1,0 +1,61 @@
+id	stratum	professional	seniority	geo	reason
+b6433e97-4cf0-4f0a-b953-ebf9afb49c39	junior	yes	early	uncertain	Elastic Engineer II: construir funcionalidades de segurança e APIs no Kibana
+ef3b4c9c-988e-431f-8b83-9429d91a2a36	junior	no	early	uncertain	Datadog Graduate SDR: prospectar e qualificar leads; não desenvolver produto
+69498328-5aff-4f8c-958a-08b21fd1376f	junior	no	early	uncertain	Canonical Graduate SDR: campanhas de vendas e pedidos de clientes
+cad89259-9b78-42fd-b365-b3a34dabfb62	junior	no	early	uncertain	Datadog Customer Success Associate: retenção e gestão de contas
+b5cde9aa-37f9-4af1-948a-1ea140b88771	junior	uncertain	early	uncertain	Prima Engineering Graduates: modelos de risco e analytics; não fica clara autoria de produto web
+2a77b651-1b8f-4ce3-9215-a9d4a3d8db5e	junior	no	early	uncertain	Canonical Junior Product Manager: visão e prioridades do produto
+bf7595cf-287d-4ef1-8ac9-d40063e20132	junior	yes	early	uncertain	Elastic Engineer II: implementar interfaces do Kibana para AI Observability
+9f6e0834-1f3b-4efb-8114-5fd47d093c11	junior	no	early	uncertain	Canonical Junior Project Manager: coordenação e negociação
+d94139dd-db6a-4781-a485-7c9c9c7e9c7f	junior	no	stretch	uncertain	Canonical Tax Associate: processos fiscais, não software
+6772042b-6fca-4d72-a67d-9b06135be1c0	core	yes	unspecified	uncertain	Prima AI/ML Platform: construir serviços, APIs e ferramentas para engenheiros
+f704ff8b-edb6-4637-8ec2-88e8e5ff878b	core	yes	unspecified	uncertain	Cloudflare Agentic Discovery: desenvolver serviços e ferramentas para aplicações
+c6ddafe7-dcdc-4cde-bd8c-cf06a944a1ec	core	yes	intern	uncertain	SingleStore Intern: projetos de engenharia em produção; estágio exige verificar matrícula
+58f13b09-09e4-4c61-b95f-e9c5f273f492	core	yes	unspecified	uncertain	Figma Distributed Systems: construir infraestrutura; descrição indica trabalho nos EUA, geografia incerta no banco
+af694b83-f81e-4323-b25e-1eaa4da2d7b8	core	yes	stretch	uncertain	Cloudflare Vulnerability Defense: construir aplicações mas exige pelo menos 5 anos
+1656087a-9e4f-4069-b537-15e65c3d441a	core	yes	unspecified	uncertain	Amplemarket Fullstack: construir funcionalidades de produto para clientes B2B
+22599191-ec4f-44ae-bdb6-84af8a668e3a	core	yes	unspecified	uncertain	Canonical Linux Devices: desenvolvimento real em sistemas embebidos; stack distinta
+721d5ff7-c9c0-4eb7-b18a-bb69a30c4031	core	yes	unspecified	uncertain	ElevenLabs Payments: integrações e sistemas de faturação, sem experiência formal exigida
+e302f898-95f4-4446-958f-16082e89b0eb	senior	no	unspecified	uncertain	Canonical Community Engineer: conteúdos e iniciativas comunitárias, não código de produto
+2d628a9c-5377-4421-b091-c0fce181e133	senior	yes	stretch	uncertain	Elastic Senior AI Observability: liderar desenvolvimento de interfaces Kibana
+bcd3ad47-5e89-4153-af40-0b121efca8ae	senior	uncertain	stretch	uncertain	Prima Senior ML Engineer: modelos especializados; correspondência com produto web incerta
+90216fe5-7dfc-44f5-b010-cf10e5ddd575	senior	yes	stretch	uncertain	Elastic Senior Developer: implementar código e algoritmos de busca; especialização
+8c8016e9-362a-491a-9792-5a2488cdd214	senior	yes	stretch	uncertain	SingleStore Senior Platform: infraestrutura Kubernetes e tooling; senior
+71653fdd-4af2-4a6c-bd65-bf1d5531e724	senior	no	stretch	uncertain	Cloudflare Customer Engineer: relacionamento e arquitetura de contas na Índia
+27a0f6ec-c91f-45b1-9ae3-9a87d139c64a	senior	yes	stretch	uncertain	Canonical Senior SRE: desenvolvimento Python e operações; senior
+469b3d37-183c-48e6-8868-180f85a4921d	other-technical	no	stretch	uncertain	Cloudflare Head of Developer GTM: liderança comercial, não software
+47d04577-7594-4c18-a677-bf21bc0291d3	other-technical	no	stretch	uncertain	Datadog Support Manager: gestão de equipa de suporte
+ff03548f-78ed-4f6e-99fd-07dc9199b442	other-technical	no	stretch	uncertain	Datadog Engineering Manager: liderar engenheiros, não vaga IC
+009e1ee1-8fb9-4f5f-9237-dc4d6f239b32	other-technical	no	staff	uncertain	Canonical Staff Design Engineer: UX/protótipos; exige 8 anos de design
+d1ad5a4d-4aed-4d98-8087-376ff4ec7b81	other-technical	no	unspecified	uncertain	Cloudflare Vulnerability Management: scanning e triagem, não software
+abccfd63-85a1-414a-8b65-fe73af90ab14	other-technical	no	unspecified	uncertain	Cloudflare Developer Relations: conteúdo, vídeos e tutoriais, apesar de escrever exemplos
+7a9e3263-22e5-41ad-be25-092c33e91b94	other-technical	no	stretch	uncertain	Cloudflare Solutions Architect: membro da equipa de vendas; 5+ anos em pre-sales
+8f0169f7-d736-4433-97b2-f1580c1496df	other-technical	uncertain	unspecified	uncertain	Cloudflare IAM Engineer: construir soluções e integrações internas mas também operações
+bf1153b2-1d9b-4b6b-a572-3a25526e217f	other-nontechnical	no	stretch	uncertain	Datadog Partner Manager: recrutamento de parceiros comerciais
+18519dca-17fe-46d4-a7bf-bbf2aa587bfc	other-nontechnical	no	unspecified	uncertain	GitLab Account Executive: pipeline e vendas
+b42a61de-220e-44b5-ba3f-dd56fe182015	other-nontechnical	no	unspecified	uncertain	Figma Product Manager: roadmap e estratégia, não implementação
+c5a20845-1b85-4721-afe4-ba84d6e99f23	other-nontechnical	no	unspecified	uncertain	Datadog Enterprise Sales: prospeção e negócios
+46633707-9bc2-467d-95d9-42814859f47f	other-nontechnical	no	unspecified	uncertain	Datadog Account Executive: aquisição e ciclo de vendas
+c2dc9e90-2458-4e15-9e31-02c7ba75177c	other-nontechnical	no	stretch	uncertain	ElevenLabs Senior Accountant: contabilidade e documentos financeiros
+ec928f09-6cc2-4a48-9e79-f2f57152fd76	other-nontechnical	no	stretch	uncertain	Cloudflare Account Manager: renovações e expansão de contas
+3cf38b54-8e05-4bcf-a5fa-694086302806	other-nontechnical	no	unspecified	uncertain	GitLab Account Executive: crescimento de carteira
+e20a3685-ac02-4135-b543-8b417c03dc3a	other-nontechnical	no	unspecified	uncertain	Canonical Telecom Account Executive: prospeção territorial
+8e3c6f95-b5f3-46a4-891a-75c8959bf97a	support-hybrid	no	stretch	uncertain	Datadog Solution Architect: discovery e pre-sales; 5–7 anos
+c909be78-71f5-40f1-880a-c845443c034b	support-hybrid	no	stretch	uncertain	n8n Senior Solutions Engineer: parceiro de vendas e provas de conceito; 6+ anos em pre-sales
+31fb59cf-caca-4a2b-b75f-aadc33c434ef	support-hybrid	no	stretch	uncertain	Elastic Solutions Architect: especificações e demos para clientes; 6+ anos
+610ed2b4-ae1c-45a8-8c88-04bfff9fa5a3	support-hybrid	no	stretch	uncertain	Cloudflare Revenue Ops Support: tickets de Salesforce e processos comerciais
+14360660-c80d-44d1-bdd2-737fb1f060ce	support-hybrid	no	stretch	uncertain	Grafana Solutions Engineering Manager: contratar e gerir equipa pre-sales
+2c9bc2d9-f803-4a72-b3bf-d37e7fa0de83	random	no	unspecified	uncertain	Datadog AI Research Scientist: pesquisa de modelos, não engenharia de produto web
+bd4450bf-f8f9-4d36-a837-5a2834a3dd53	random	no	unspecified	uncertain	Cloudflare BDR: prospeção comercial
+99239167-c9d9-423e-9fea-7ccdf29826c6	random	uncertain	stretch	uncertain	Prima Senior Data Scientist: modelos GenAI especializados, aplicação ao perfil incerta
+1a83e175-83df-4936-8e9c-bf6387af1927	random	no	unspecified	uncertain	GitLab BDR: outreach e pipeline
+dc9a91ef-09c4-4f23-b532-40042d2b7869	random	no	stretch	uncertain	ElevenLabs Finance Systems: administração NetSuite e SuiteScript, não produto web
+eaf65411-ee19-4997-88a5-ac979ad9c887	random	no	unspecified	uncertain	Elastic Account Executive: estratégia de contas e receita
+f18689f0-cb18-460f-9784-e2d4804b39b0	random	no	stretch	uncertain	Cloudflare Account Executive: quotas e prospeção
+3f0e767e-21c4-4655-9bbe-53ef39105cf5	random	no	unspecified	uncertain	Elastic Account Executive: receita e adoção de produto
+d5473989-9dce-4417-b582-bf98a6c15531	random	yes	stretch	uncertain	Cloudflare Senior Systems Engineer: descrição confirma software de produção para GTM
+f8d3ba6e-fcc7-44c8-b403-763b277323a9	random	no	unspecified	uncertain	Datadog AI Research Scientist: pesquisa fundamental de modelos
+d7ee1481-7cf8-40f8-ad4c-3d9d3b7d144e	eligible-random	yes	staff	eligible	Elastic Principal Java Engineer: sistemas distribuídos em Java, senioridade Principal
+65a9546e-e107-4de1-b6f7-57b69f513ee8	eligible-random	no	unspecified	eligible	Linear Developer Relations: comunidade e comunicação, não implementação de produto
+f114eb89-df8e-48d8-ae0b-e8030bb63120	eligible-random	no	unspecified	eligible	Supabase GTM Strategic Planning: planeamento comercial
+2276b2b0-fdae-4db9-b0db-a1bc6e37fa69	eligible-random	uncertain	unspecified	eligible	Supabase SRE: fiabilidade e operação, autoria de software a confirmar

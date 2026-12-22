@@ -27,8 +27,16 @@ import {
 
 import type { ActionState, ApplicationStatus } from "./constants";
 import { postedAgeBounds, type RadarFilters } from "./filters";
+import { queryRankedRadar } from "./daily-query";
+import { classifyRelevance, professionalTitleCandidate } from "./relevance";
 
 export const RADAR_PAGE_SIZE = 20;
+
+function isDailyQueue(filters: RadarFilters) {
+  return !filters.includeAll && !filters.eligibility && !filters.roleFamily &&
+    !filters.companyId && !filters.remotePolicy && !filters.status && !filters.actionState &&
+    !filters.age && !filters.sourceId && !filters.query;
+}
 
 function buildConditions(filters: RadarFilters, now: Date) {
   const conditions: SQL[] = [];
@@ -67,56 +75,35 @@ function buildConditions(filters: RadarFilters, now: Date) {
   return conditions;
 }
 
+export function buildRadarWhere(filters: RadarFilters, now: Date) {
+  const conditions = buildConditions(filters, now);
+  if (isDailyQueue(filters)) {
+    conditions.push(eq(jobs.status, "active"));
+    conditions.push(or(isNull(jobActions.id), eq(jobActions.state, "new"))!);
+    conditions.push(sql`not exists (select 1 from ${applications} a where a.job_id = ${jobs.id})`);
+    conditions.push(professionalTitleCandidate);
+  }
+  return conditions.length ? and(...conditions) : undefined;
+}
+
 export async function listRadarJobs(filters: RadarFilters, options: { now?: Date; pageSize?: number } = {}) {
   const now = options.now ?? new Date();
   const pageSize = options.pageSize ?? RADAR_PAGE_SIZE;
-  const conditions = buildConditions(filters, now);
-  const where = conditions.length ? and(...conditions) : undefined;
-  const [{ value: total }] = await db
-    .select({ value: count() })
-    .from(jobs)
-    .leftJoin(companies, eq(jobs.companyId, companies.id))
-    .leftJoin(jobActions, eq(jobs.id, jobActions.jobId))
-    .where(where);
-  const pageCount = Math.max(1, Math.ceil(Number(total) / pageSize));
-  const page = Math.min(filters.page, pageCount);
-
-  const items = await db
-    .select({
-      id: jobs.id,
-      title: jobs.title,
-      companyName: companies.name,
-      locationText: jobs.locationText,
-      remotePolicy: jobs.remotePolicy,
-      roleFamily: jobs.roleFamily,
-      eligibility: jobs.eligibility,
-      eligibilityReason: jobs.eligibilityReason,
-      status: jobs.status,
-      postedAt: jobs.postedAt,
-      firstSeenAt: jobs.firstSeenAt,
-      actionState: jobActions.state,
-      sourceName: sql<string | null>`(
-        select s.name from ${sourceListings} sl
-        join ${sources} s on s.id = sl.source_id
-        where sl.job_id = ${jobs.id}
-        order by sl.is_present desc, sl.first_seen_at asc
-        limit 1
-      )`,
-    })
-    .from(jobs)
-    .leftJoin(companies, eq(jobs.companyId, companies.id))
-    .leftJoin(jobActions, eq(jobs.id, jobActions.jobId))
-    .where(where)
-    .orderBy(
-      sql`case when ${jobActions.state} = 'saved' then 0 when ${jobs.eligibility} = 'eligible' then 1 when ${jobs.eligibility} = 'uncertain' then 2 else 3 end`,
-      desc(jobs.firstSeenAt),
-      desc(jobs.postedAt),
-      asc(jobs.title),
-    )
-    .limit(pageSize)
-    .offset((page - 1) * pageSize);
-
-  return { items, total: Number(total), page, pageCount, pageSize };
+  const daily = isDailyQueue(filters);
+  const where = buildRadarWhere(filters, now);
+  const rows = await queryRankedRadar(where, filters.page, pageSize, daily);
+  const total = rows[0]?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const items = rows.filter((row) => row.id !== null)
+    .map((row) => {
+      const { description, ...job } = row as typeof row & {
+        id: string; title: string; roleFamily: NonNullable<typeof row.roleFamily>;
+        remotePolicy: NonNullable<typeof row.remotePolicy>; eligibility: NonNullable<typeof row.eligibility>;
+        status: NonNullable<typeof row.status>; firstSeenAt: Date;
+      };
+      return { ...job, relevance: classifyRelevance({ title: job.title, roleFamily: job.roleFamily, description }) };
+    });
+  return { items, total, page: Math.min(filters.page, pageCount), pageCount, pageSize };
 }
 
 export async function getRadarFacets() {
@@ -160,7 +147,7 @@ export async function getJobDetail(id: string) {
     .innerJoin(sources, eq(sourceListings.sourceId, sources.id))
     .where(eq(sourceListings.jobId, id))
     .orderBy(desc(sourceListings.isPresent), asc(sourceListings.firstSeenAt));
-  return { ...job, sources: listingSources };
+  return { ...job, relevance: classifyRelevance(job), sources: listingSources };
 }
 
 export async function listApplications(filters: { status?: ApplicationStatus; companyId?: string }) {

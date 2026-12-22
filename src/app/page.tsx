@@ -42,12 +42,13 @@ export default async function RadarPage({ searchParams }: { searchParams: Promis
         <div>
           <p className="eyebrow">Radar pessoal</p>
           <h1>Oportunidades para rever</h1>
-          <p className="lede">Uma fila prática de vagas canónicas, priorizada para decisões rápidas.</p>
+          <p className="lede">Vagas abertas e não avaliadas, priorizadas por compatibilidade profissional. Geografia é um sinal separado.</p>
         </div>
         <div className="total-card"><strong>{facets.counts.all}</strong><span>vagas no radar</span></div>
       </section>
 
       <nav className="shortcut-grid" aria-label="Atalhos de revisão">
+        <Link href="/?all=1"><strong>{facets.counts.all}</strong><span>Inventário completo</span></Link>
         <Link href="/?eligibility=uncertain&all=1"><strong>{facets.counts.uncertain}</strong><span>Rever incertas</span></Link>
         <Link href="/?family=other&all=1"><strong>{facets.counts.other}</strong><span>Rever “other”</span></Link>
         <Link href="/?action=saved&all=1"><strong>{facets.counts.saved}</strong><span>Vagas guardadas</span></Link>
@@ -78,8 +79,9 @@ export default async function RadarPage({ searchParams }: { searchParams: Promis
             <article className="job-card" key={job.id}>
               <div className="job-card-main">
                 <div className="job-title-row"><div><p className="company-name">{job.companyName ?? "Empresa não identificada"}</p><h2><Link href={`/jobs/${job.id}`}>{job.title}</Link></h2></div><EligibilityBadge value={job.eligibility} /></div>
-                <div className="meta-row"><span>{job.locationText ?? "Localização não indicada"}</span><span>{labels.remotePolicy[job.remotePolicy]}</span><Badge>{labels.roleFamily[job.roleFamily]}</Badge><Badge>{labels.jobStatus[job.status]}</Badge></div>
-                <p className="reason">{job.eligibilityReason ?? "Sem justificativa disponível."}</p>
+                <div className="meta-row"><Badge>Prioridade profissional: {job.relevance.priority === "high" ? "alta" : job.relevance.priority === "review" ? "revisão" : "baixa"}</Badge><span>{job.locationText ?? "Localização não indicada"}</span><span>{labels.remotePolicy[job.remotePolicy]}</span><Badge>{labels.roleFamily[job.roleFamily]}</Badge><Badge>{labels.jobStatus[job.status]}</Badge></div>
+                <p className="reason">{job.relevance.reasons.slice(0, 2).join(" · ") || "Compatibilidade profissional não confirmada."}</p>
+                <p className="reason">Geografia: {job.eligibilityReason ?? labels.eligibility[job.eligibility]}</p>
                 <div className="date-grid"><span><small>Publicada</small>{job.postedAt ? `${formatDate(job.postedAt)} · ${relativeDate(job.postedAt)}` : "Data não disponível"}</span><span><small>Descoberta</small>{formatDate(job.firstSeenAt)} · {relativeDate(job.firstSeenAt)}</span><span><small>Fonte principal</small>{job.sourceName ?? "Não identificada"}</span><span><small>Estado pessoal</small>{labels.actionState[job.actionState ?? "new"]}</span></div>
               </div>
               <JobStateActions jobId={job.id} state={job.actionState} />

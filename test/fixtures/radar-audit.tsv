@@ -1,0 +1,67 @@
+id	label	reason
+35caead9-4188-49c0-9ad7-c1f76dd5ba73	negative	Sales Development Representative: prospeção comercial, não desenvolvimento
+9544f475-7077-44be-8e82-b5740bf7ae13	negative	Sales Development Representative: vendas mesmo com geografia incerta
+81375a5b-033b-4c37-ad05-492cdccf2194	negative	Sales Development Representative: IC1 não transforma vendas em engenharia
+c3a86854-e0c0-4703-9c04-9596698a021b	positive	Software Engineer: desenvolvimento de serviços, Portugal remoto
+7856a4fa-ed22-486f-b83f-c0b7a3fa41f3	positive	Junior Software Developer: desenvolvimento junior em Portugal
+179eb00c-33b4-42cd-a784-16c818f29d20	positive	Full Stack Software Developer: desenvolvimento web em Portugal
+507db288-bcc4-44df-a343-4bca93202b30	positive	Software Developer: desenvolvimento em Portugal
+6a42fc35-fe04-406e-b5a6-ff1710196933	positive	Full-Stack Engineer: produto web; verificar senioridade
+3f5d1678-9c0f-4294-a3b5-b1f37b8ca574	positive	Full-Stack Engineer Backend Leaning: desenvolvimento de produto
+7a20b693-5c87-4858-b807-f51525760561	positive	Full-Stack Engineer Creative Agents: desenvolvimento aplicado
+3773939d-cbd4-4f63-a9f3-823c6e0bfa5c	positive	Back End Engineer: desenvolvimento de serviços, geografia incerta
+9af94ace-262e-4f6a-b924-6c7bd129484b	positive	Back End Engineer: desenvolvimento de serviços, geografia incerta
+68fbaf52-5ca4-49c5-8dcf-cac9ed0f4cb7	positive	Frontend Engineer: desenvolvimento web, senior stretch
+b95ab0f8-915b-4fc5-bc2b-def4c07f3384	positive	Backend Software Engineer: desenvolvimento de aplicação
+253f0b3e-abc4-4d3b-b1be-79c979d533c5	positive	Software Engineer II: integrações em Go, nível II não é Staff
+2c0b0944-6fa3-4a9b-90ca-265619deaa39	positive	Software Engineer II: desenvolvimento Kibana
+0985ab2e-b6d4-4707-b73a-778666bc4bf0	positive	Software Engineer II: desenvolvimento observabilidade AI
+313665e3-c58c-428e-86f5-82ce9df60216	positive	Software Engineer Functions: desenvolvimento de runtime
+9f72f2cd-8f49-49ec-bd23-41d4a2cfeaf9	positive	Software Engineer Auth: desenvolvimento de produto
+51f6d9ce-7fef-4de1-b37f-d4c21a2bbb60	positive	Data API Engineer: construção de API
+0129cead-e53f-44e2-a0df-39f248abfbef	positive	Software Engineer AI Tooling: desenvolvimento aplicado
+8b4eb474-0650-4d37-816d-1f6082f5d826	positive	Software Engineer AI Tooling Infrastructure: desenvolvimento aplicado
+3ba84e40-cbfe-4ad9-9cc6-5da1ca2df02f	positive	AI Platform Engineer: engenharia de plataforma, possível especialização
+a2f7c862-9bbd-462f-b7b8-198a6e2938f6	positive	Enterprise Applications Developer: other mas desenvolve aplicações
+f7d43816-eb3b-40b7-a347-5b346c50f4b2	positive	Internal Developer Experience Engineer: other mas desenvolve ferramentas
+f70e5fde-8c35-454d-bb76-45311118b7d7	positive	Developer Experience Engineer: other mas desenvolve ferramentas
+6e58148e-47f8-4e1d-aad2-e277996394f7	positive	Engineering Productivity Engineer: other mas desenvolve ferramentas
+3deb4c84-2281-4df7-80a7-fa7c0f397d40	positive	Distributed Systems Engineer: other mas engenharia de software
+5a70389b-1733-4109-8843-067107c00cb4	positive	Software Engineer new grad: desenvolvimento inicial, geografia incerta
+f6c8c79d-f770-4458-af1c-07dd794ca122	positive	Software Engineer: desenvolvimento, geografia incerta
+cbace6f1-f557-40c8-a6ff-a9451e73df4a	negative	Product Manager: ex-product engineer não é função de desenvolvimento
+828df8f8-334f-47c9-a705-94559e906f0d	negative	Database Support Engineer: suporte ao cliente, não construção de produto
+c3df3127-f7ed-461b-823a-13afd71f1de6	negative	Support Engineer EMEA: suporte, apesar de Postgres e APIs
+49b43abc-d8a2-4597-8d53-4a518dd21b67	negative	Support Engineer EMEA Weekends: suporte, não desenvolvimento
+758cd9a8-631e-4027-a5a5-5a200289ab85	negative	Support Engineer: suporte técnico
+d29c7644-b419-4f5b-b827-867241411d14	negative	Engineering Manager: gestão, não vaga IC inicial
+7f6e5102-c6ea-4c76-9b72-3617e2c701ef	negative	Engineering Manager Data API: gestão mesmo com API no título
+5a35c687-dad4-4f60-a895-9ece6b314b40	negative	Engineering Manager: gestão de equipa
+37c209b7-3697-4943-b727-c66f14ef3d65	negative	Software Engineering Manager: gestão apesar de software no título
+0adb32ea-f9c1-4ed5-97c7-894b224571f3	negative	Implementation Consultant: implementação funcional, sem evidência suficiente de código
+496268d6-bc4d-4d4e-8b6e-20f6886c6d4c	negative	Principal Solutions Engineer: pre-sales e senioridade
+b43f0eb9-d1d5-412c-9c17-9cf527096b86	negative	Senior Solution Consultant: consultoria/pre-sales
+ed0dd2f3-449f-4c18-9494-ba52907672ec	negative	Marketing Operations Specialist: marketing
+ba16d550-4091-4663-bb59-1ce34dc8aa0e	negative	Field Marketing Manager: marketing
+52a713f0-d070-4d50-adcd-31c8ad106643	negative	Sales Recruiter: recrutamento
+a70ce2e8-4bfd-41ed-8ec7-579dcf3a0d86	negative	Talent Operations Coordinator: RH
+51f838cc-2360-494e-88f4-7d5c8279f9a3	negative	Data Governance Compliance Manager: governança
+0e6fb7b2-378c-4848-8693-1f6d180fa428	negative	IT Support: suporte interno
+f70c799b-30ea-4ca7-b3b3-f8b6f47807be	negative	Product Designer: design não engenharia
+6738b6cc-8503-4b8c-9bbd-8002c28251d6	negative	Translator Linguist: tradução
+e54c9008-8917-48eb-b133-b260b5ac4a37	ambiguous	Sr Principal Software Engineer: desenvolvimento real mas senioridade incompatível
+c613e31d-0d9a-4d57-917e-9496dfdd6ded	ambiguous	Staff Principal Software Engineer: desenvolvimento real, stretch extremo
+0c587a96-fa2b-4b15-8c83-1ed107fe8b19	ambiguous	Staff Software Engineer: desenvolvimento real, senioridade incompatível
+85893314-aff0-4fc1-8053-1ef9f0356637	ambiguous	Senior Staff Fullstack: stack relevante mas senioridade incompatível
+ee2a2636-9a9b-4d13-a8f4-373346fb926d	ambiguous	Senior Staff Product Engineer: produto relevante, senioridade incompatível
+b92825c6-8815-4522-be1d-3ce3ee9ba2bf	ambiguous	Senior Full Stack Software Engineer: stack relevante, stretch
+2307f831-03af-496d-b04d-a044b634b9cf	ambiguous	Applied AI Engineer: desenvolvimento real, mas geograficamente inelegível
+26cb0b1e-c65c-4444-adb1-72b0e8fc92eb	ambiguous	Multigres Deployment Engineer: other, verificar desenvolvimento vs operação
+3945ab36-96dc-4f2c-b42b-2bdbe45b7a08	ambiguous	FinOps Engineer: other, responsabilidade de código incerta
+09245990-35a7-47dd-9ad5-75d2fd914548	ambiguous	FinOps Data Engineer: other, engenharia vs análise incerta
+03b37314-06f3-43ec-96c4-bff8f47f259d	ambiguous	Research Engineer Web Crawlers: other, código provável mas especialização
+d8b39035-9ef8-45b5-a74e-92eced9eb4f4	ambiguous	Data Engineer: other, dados vs produto web
+9010d4f7-889d-41b0-9b7f-d1da31bce711	ambiguous	Applied AI Architect: arquitetura/senioridade vs implementação
+22be60da-ff00-4b9b-84cc-d9eddfe9642e	ambiguous	Product Security Engineer: engenharia real mas especialização security
+4a6228f5-0bb3-4db8-98bb-3937c3c5c79c	ambiguous	SOC Detection Engineer: segurança operacional, não presumir dev
+2a9750b0-d5f1-4f0d-b6f0-7d085aa83677	ambiguous	Application Security Engineer: engenharia security, especialização
