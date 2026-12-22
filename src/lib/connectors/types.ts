@@ -2,7 +2,7 @@ import type { Source } from "@/lib/db/schema";
 
 export type SupportedSourceType = Extract<
   Source["type"],
-  "greenhouse" | "lever" | "ashby"
+  "greenhouse" | "lever" | "ashby" | "html"
 >;
 
 export type ConnectorSource = Pick<
@@ -46,6 +46,7 @@ export type ConnectorRequestContext = {
 };
 
 export type JsonFetcher = (context: ConnectorRequestContext) => Promise<unknown>;
+export type HtmlFetcher = (context: ConnectorRequestContext) => Promise<string>;
 
 export interface JobConnector {
   readonly provider: SupportedSourceType;

@@ -212,6 +212,20 @@ test("metadados estruturados de modalidade contraditórios resultam em unknown",
   );
 });
 
+test("benefício genérico de trabalho remoto não contradiz modalidade híbrida", () => {
+  const description =
+    "Flexible Work Environment: Options for remote work and flexible hours to balance work and life.";
+  assert.equal(classifyRemotePolicy({
+    description,
+    evidence: [{ structuredRemotePolicy: "hybrid" }],
+  }), "hybrid");
+  assert.equal(classifyRemotePolicy({ description }), "unknown");
+  assert.equal(classifyRemotePolicy({
+    description: `${description} This is a fully remote role.`,
+    evidence: [{ structuredRemotePolicy: "hybrid" }],
+  }), "unknown");
+});
+
 test("classifica Fullstack", () => {
   assert.equal(
     classifyRoleFamily({ title: "Senior Full-Stack Software Engineer" }),

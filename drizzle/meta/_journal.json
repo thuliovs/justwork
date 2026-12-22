@@ -22,6 +22,13 @@
       "when": 1793116121945,
       "tag": "0002_black_wilson_fisk",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797869736772,
+      "tag": "0003_sloppy_ultron",
+      "breakpoints": true
     }
   ]
 }

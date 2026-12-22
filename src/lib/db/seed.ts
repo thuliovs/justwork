@@ -20,10 +20,44 @@ type DevelopmentSource = {
     baseUrl: string;
     externalKey: string;
     configJson: Record<string, unknown>;
+    isActive?: boolean;
   };
 };
 
 const developmentSources: DevelopmentSource[] = [
+  {
+    company: {
+      name: "Create IT",
+      normalizedName: "create it",
+      websiteUrl: "https://create.pt/",
+      careersUrl: "https://create.pt/careers",
+      country: "PT",
+    },
+    source: {
+      type: "html",
+      name: "Create IT — HTML Careers",
+      baseUrl: "https://create.pt/careers",
+      externalKey: "create-it",
+      configJson: {},
+    },
+  },
+  {
+    company: {
+      name: "Blip",
+      normalizedName: "blip",
+      websiteUrl: "https://www.blip.pt/",
+      careersUrl: "https://www.blip.pt/jobs/",
+      country: "PT",
+    },
+    source: {
+      type: "html",
+      name: "Blip — HTML Careers",
+      baseUrl: "https://www.blip.pt/jobs/",
+      externalKey: "blip",
+      configJson: {},
+      isActive: false,
+    },
+  },
   {
     company: {
       name: "Figma",
@@ -597,13 +631,14 @@ async function seed() {
           companyId: company.id,
           name: definition.source.name,
           configJson: definition.source.configJson,
-          isActive: true,
+          isActive: definition.source.isActive ?? true,
           updatedAt: new Date(),
         })
         .where(eq(sources.id, existingSource.id));
     } else {
       await db.insert(sources).values({
         ...definition.source,
+        isActive: definition.source.isActive ?? true,
         companyId: company.id,
       });
     }

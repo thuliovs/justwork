@@ -16,6 +16,7 @@ export const sourceTypeEnum = pgEnum("source_type", [
   "greenhouse",
   "lever",
   "ashby",
+  "html",
   "rss",
   "personio",
   "recruitee",

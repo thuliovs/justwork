@@ -83,6 +83,9 @@ function containsAny(text: string, patterns: RegExp[]) {
 }
 
 function descriptionPolicy(text: string): RemotePolicy | null {
+  // A generic benefit offering occasional remote work does not define the
+  // work model of this particular vacancy (and can coexist with hybrid).
+  const roleText = text.replace(/\boptions? for remote work and flexible hours\b/giu, " ");
   if (
     /\b(?:hybrid (?:role|position|work|arrangement|culture|model)|work(?:ing)? in a hybrid|hybrid schedule)\b/iu.test(
       text,
@@ -103,7 +106,7 @@ function descriptionPolicy(text: string): RemotePolicy | null {
   }
   if (
     /\b(?:fully remote|remote (?:role|position|job|work|within|from|in)|(?:role|position|job) is remote|work(?:ing)? remotely|work from home)\b/iu.test(
-      text,
+      roleText,
     )
   ) {
     return "remote";

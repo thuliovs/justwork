@@ -11,6 +11,7 @@ The project was built to solve a real job-search problem: maximize discovery wit
 ## What it does
 
 - Collects public vacancies from **Greenhouse, Lever (Global and Europe), and Ashby**.
+- Collects server-rendered careers HTML from **Create IT**; the Blip adapter remains registered but disabled because this environment receives HTTP 403.
 - Normalizes different provider payloads into one consistent domain model.
 - Persists collection history and updates listings idempotently.
 - Deduplicates vacancies using source identity, canonical URLs, and conservative company/title/location matching.
@@ -31,7 +32,7 @@ JustWork deliberately avoids opaque scoring and premature infrastructure. Geogra
 
 ```mermaid
 flowchart LR
-    ATS[Public ATS APIs] --> C[Provider connectors]
+    ATS[Public ATS APIs and allowlisted career HTML] --> C[Provider connectors]
     C --> N[Normalize and validate]
     N --> L[(Source listings)]
     L --> D[Conservative deduplication]
@@ -55,7 +56,7 @@ Each collection run is recorded independently. A failing source does not prevent
 | Area | Technology |
 | --- | --- |
 | Application | Next.js 16, React 19, TypeScript 6 |
-| Database | PostgreSQL 17 |
+| Database | PostgreSQL 17 (Compose); PostgreSQL 18 on the current Linux host |
 | Data access | Drizzle ORM and versioned SQL migrations |
 | Validation and tests | Node.js test runner, fixture-based connector tests, PostgreSQL integration tests |
 | Local infrastructure | Docker Compose |
@@ -77,7 +78,7 @@ Supporting tables (`companies`, `sources`, and `source_runs`) provide company id
 
 ### Prerequisites
 
-- Node.js 20.9+
+- Node.js 20.18.1+ (required by Cheerio)
 - npm
 - Docker Desktop, or another PostgreSQL instance
 
@@ -105,6 +106,27 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The health endpoint at [http://localhost:3000/api/health](http://localhost:3000/api/health) also checks the PostgreSQL connection.
+
+### PostgreSQL on this Linux host (systemd)
+
+This host already runs PostgreSQL on port 5432 via `postgresql.service`; **do not start Compose on the same port**. Its data directory is `/var/lib/postgres/data`. The dedicated `justwork` database is owned by the existing local PostgreSQL role `teaga`, which authenticates through the Unix socket using peer authentication; unrelated databases are left untouched. If setting up another machine, an administrator must first authorize a PostgreSQL role with permission to create/own the dedicated database.
+
+```bash
+# Once per machine, using the authorized local role (no sudo):
+createdb -h /run/postgresql -U teaga -O teaga justwork
+```
+
+In the **local, git-ignored** `.env`, keep the existing private `ADMIN_TOKEN` and use:
+
+```dotenv
+DATABASE_URL=postgresql:///justwork
+PGHOST=/run/postgresql
+PGUSER=teaga
+```
+
+Keep `.env` readable only by its owner (`chmod 600 .env`). Postgres.js uses `PGHOST` for the Unix socket when the URL has no hostname. The project requires the PostgreSQL system service to be running (`systemctl is-active postgresql`). Apply `npm run db:migrate` and `npm run db:seed`, then run `npm run source:fetch` to find the Create IT source ID, `npm run source:fetch -- <source-id>` to fetch one source, or `npm run sources:collect` to collect all active sources. Blip remains inactive. Verify `/api/health`, `/sources` and the Radar after starting the application.
+
+The previous temporary development cluster at `/tmp/opencode/justwork-blip-pg` (port 55439) was stopped **after** the systemd database and UI were verified. Its data directory was not removed; a custom-format backup is kept outside the repository in `~/Backups/justwork/`. The systemd instance owns its own data at `/var/lib/postgres/data` and must not be replaced by the temporary cluster.
 
 ## Daily operation
 
@@ -150,7 +172,7 @@ Tests use local fixtures instead of calling external ATS APIs. Database integrat
 src/
   app/                 Next.js pages, actions, and health endpoint
   lib/
-    connectors/        Greenhouse, Lever, and Ashby adapters
+    connectors/        Greenhouse, Lever, Ashby, and company-specific HTML adapters
     db/                PostgreSQL schema, connection, and seed
     jobs/              Normalization, matching, eligibility, and classification
     radar/             Queries, filters, presentation, and personal actions
@@ -163,7 +185,7 @@ test/                  Unit, fixture, and integration tests
 
 ## Current scope and roadmap
 
-The current V1 covers structured ATS sources and the complete review-to-application workflow. Likely next steps, driven by actual usage, are:
+The current V1 covers structured ATS sources, explicitly allowlisted HTML careers pages, and the complete review-to-application workflow. Likely next steps, driven by actual usage, are:
 
 - expand coverage to additional ATS providers and selected career pages;
 - add recency and source-quality metrics;
@@ -172,3 +194,11 @@ The current V1 covers structured ATS sources and the complete review-to-applicat
 - add deployment only when local daily operation becomes a real constraint.
 
 Fit scoring, semantic search, and heavier infrastructure remain intentionally out of scope until the collected data demonstrates a concrete need.
+
+## HTML careers sources
+
+The Create IT adapter reads the live [careers page](https://create.pt/careers), matches the **Open Positions** titles against job pages in the [official sitemap](https://create.pt/sitemap-en.xml), and validates each job page's canonical URL, title and JobPosting JSON-LD. It excludes spontaneous applications and non-job careers pages. Up to twelve sitemap career pages are visited sequentially; unmatched titles, missing details, duplicate identifiers and larger or malformed inventories produce a partial run without marking vacancies absent. The source is active for normal collection. Only the allowlisted career pages, Create IT sitemap and validated job-detail paths are requested; redirects are never followed, application email links are never requested, and every observation retains a versioned per-vacancy JSON payload for offline backfill and classification.
+
+Seed the database with `npm run db:migrate && npm run db:seed`, then find **Create IT — HTML Careers** using `npm run source:fetch`. Run `npm run source:fetch -- <source-id>` for a manual collection; it also runs via `npm run sources:collect` because it is active. Review the real jobs on the Radar and run history on `/sources`. Integration tests run with `npm test` against a configured **isolated** development PostgreSQL database and injected HTTP fixtures; no fixtures are inserted into the production source.
+
+The Blip adapter remains disabled because direct Fetch requests from this environment received HTTP 403. It reads at most six details on the first page and cannot prove completeness for larger inventories; do not activate it while access is blocked. Live HTML and sitemap structures may change, and an older `datePosted` can still belong to a currently listed position. A later fetch may legitimately report updated content rather than unchanged hashes. Check source terms and robots policies before repeated production use.
